@@ -13,8 +13,15 @@ Antigravity 更新后，安装目录里的代理启动脚本经常被清掉，�
 只需要一个文件：`repair-antigravity.bat`。
 
 1. **先打开 Clash / 代理**。脚本会自动探测 `7890`、`7897` 等常见端口。
-2. 下载 `repair-antigravity.bat`。
-3. 双击它。不用再打开旁边的 `.ps1`。
+2. 打开 PowerShell，粘贴下面这一整段，按回车：
+
+```powershell
+$bat = Join-Path ([Environment]::GetFolderPath('Desktop')) 'repair-antigravity.bat'
+Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/leoyu323-ui/test-analysis/4aaa5e8e0286f035a858bc698492cbfc0862c7f8/repair-antigravity.bat' -OutFile $bat
+Start-Process -FilePath $bat -Wait
+```
+
+3. 等窗口跑完。不用自己去下载或打开 `.ps1`。
 
 脚本会：
 
