@@ -10,7 +10,9 @@ Antigravity 更新后，安装目录里的代理启动脚本经常被清掉，�
 
 ## 用法（在你的 Windows 电脑上）
 
-只需要一个文件：`repair-antigravity.bat`。
+如果这台电脑访问 GitHub 失败，不要下载文件。先打开 Clash，再把 `repair-local.ps1` 的全部内容粘贴到 PowerShell 里运行。
+
+如果 GitHub 可以访问，再用下面的下载方式。只需要一个文件：`repair-antigravity.bat`。
 
 1. **先打开 Clash / 代理**。脚本会自动探测 `7890`、`7897` 等常见端口。
 2. 打开 PowerShell，粘贴下面这一整段，按回车：
