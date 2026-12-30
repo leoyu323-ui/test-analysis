@@ -16,8 +16,21 @@ Antigravity 更新后，安装目录里的代理启动脚本经常被清掉，�
 2. 打开 PowerShell，粘贴下面这一整段，按回车：
 
 ```powershell
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $bat = Join-Path ([Environment]::GetFolderPath('Desktop')) 'repair-antigravity.bat'
-Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/leoyu323-ui/test-analysis/4aaa5e8e0286f035a858bc698492cbfc0862c7f8/repair-antigravity.bat' -OutFile $bat
+$url = 'https://raw.githubusercontent.com/leoyu323-ui/test-analysis/4aaa5e8e0286f035a858bc698492cbfc0862c7f8/repair-antigravity.bat'
+$proxy = $null
+foreach ($port in 7890,7897,7891,10808,10809) {
+  $tcp = New-Object Net.Sockets.TcpClient
+  try {
+    $iar = $tcp.BeginConnect('127.0.0.1', $port, $null, $null)
+    if ($iar.AsyncWaitHandle.WaitOne(400) -and $tcp.Connected) { $proxy = "http://127.0.0.1:$port"; break }
+  } catch {}
+  finally { $tcp.Close() }
+}
+if (-not $proxy) { throw '没有找到本地代理端口。请先打开 Clash，再重试。' }
+Write-Host "Downloading via $proxy"
+Invoke-WebRequest -Uri $url -OutFile $bat -Proxy $proxy -UseBasicParsing
 Start-Process -FilePath $bat -Wait
 ```
 
