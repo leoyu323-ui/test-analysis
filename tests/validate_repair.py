@@ -44,10 +44,21 @@ def main() -> None:
         if needle not in ps1:
             fail(f"repair-antigravity.ps1 missing `{needle}`")
 
-    if "repair-antigravity.ps1" not in bat:
-        fail("bat does not invoke repair-antigravity.ps1")
+    if ":::BEGIN:::" not in bat or ":::END:::" not in bat:
+        fail("bat is missing the embedded repair script")
     if "PROXY_URL" not in bat:
         fail("bat missing PROXY_URL override")
+
+    import base64
+    import re
+
+    start = bat.rfind(":::BEGIN:::")
+    end = bat.rfind(":::END:::")
+    if start < 0 or end <= start:
+        fail("bat payload markers are malformed")
+    packed = base64.b64decode(re.sub(r"\s+", "", bat[start + len(":::BEGIN:::") : end]))
+    if packed != repair_ps1.read_bytes():
+        fail("embedded bat payload does not match repair-antigravity.ps1")
 
     for needle in ("HTTP_PROXY", "Antigravity.exe", "LOCALAPPDATA", "NO_PROXY"):
         if needle not in vbs:
@@ -55,6 +66,8 @@ def main() -> None:
 
     if "repair-antigravity.bat" not in md:
         fail("README missing usage for repair-antigravity.bat")
+    if "只需要一个文件" not in md:
+        fail("README should tell the user to download one file")
     if "AntigravityProxy" not in md:
         fail("README missing stable launcher directory")
 

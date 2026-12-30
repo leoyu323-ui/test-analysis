@@ -10,11 +10,11 @@ Antigravity 更新后，安装目录里的代理启动脚本经常被清掉，�
 
 ## 用法（在你的 Windows 电脑上）
 
-1. 下载本仓库，至少把这几个文件放在同一文件夹：
-   - `repair-antigravity.bat`
-   - `repair-antigravity.ps1`
-2. **先打开 Clash / 代理**。脚本会自动探测 `7890`、`7897` 等常见端口。
-3. 双击 `repair-antigravity.bat`。
+只需要一个文件：`repair-antigravity.bat`。
+
+1. **先打开 Clash / 代理**。脚本会自动探测 `7890`、`7897` 等常见端口。
+2. 下载 `repair-antigravity.bat`。
+3. 双击它。不用再打开旁边的 `.ps1`。
 
 脚本会：
 
